@@ -1,0 +1,130 @@
+/* Glass panel + border tokens as utilities */
+.panel {
+  @apply bg-surface/50 backdrop-blur-xl border border-border rounded-xl shadow-[var(--shadow-md)];
+}
+
+/* Unified focus */
+:where(button, a, input, select, textarea, [role="button"], [tabindex]) {
+  outline: none;
+}
+:where(
+  button,
+  a,
+  input,
+  select,
+  textarea,
+  [role="button"],
+  [tabindex]
+):focus-visible {
+  box-shadow:
+    0 0 0 3px hsl(var(--ring) / 0.35),
+    0 0 0 6px hsl(var(--ring-offset) / 0.9);
+}
+
+/* Data-driven badges (intensity/status) */
+[data-intensity="High"] {
+  @apply bg-danger/20 text-danger;
+}
+[data-intensity="Medium"] {
+  @apply bg-warning/20 text-warning;
+}
+[data-intensity="Low"] {
+  @apply bg-success/20 text-success;
+}
+
+/* Gradient helpers from semantic stops */
+.grad-brand {
+  background-image: linear-gradient(
+    135deg,
+    hsl(var(--brand)),
+    hsl(var(--accent))
+  );
+}
+.grad-blue-cyan {
+  background-image: linear-gradient(180deg, var(--grad-blue), var(--grad-cyan));
+}
+.grad-purple-pink {
+  background-image: linear-gradient(
+    180deg,
+    var(--grad-purple),
+    var(--grad-pink)
+  );
+}
+.grad-orange-red {
+  background-image: linear-gradient(
+    180deg,
+    var(--grad-orange),
+    var(--grad-red)
+  );
+}
+.grad-green-emerald {
+  background-image: linear-gradient(
+    180deg,
+    var(--grad-green),
+    var(--grad-emerald)
+  );
+}
+
+/* App shell background: deep navy with subtle radial tints */
+.app-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      1000px 600px at -200px -200px,
+      hsl(220 60% 18% / 0.35),
+      transparent 70%
+    ),
+    radial-gradient(
+      900px 500px at 110% -10%,
+      hsl(270 60% 20% / 0.25),
+      transparent 70%
+    ),
+    linear-gradient(180deg, hsl(220 35% 12%) 0%, hsl(220 35% 10%) 100%);
+  color: hsl(var(--foreground));
+}
+
+.input {
+  @apply w-full bg-slate-800/50 border border-slate-700 rounded-xl focus:outline-none focus:border-blue-500 transition-colors;
+}
+
+@layer utilities {
+  /* Smaller, subtle shadow */
+  .shadow-xs {
+    box-shadow: var(--shadow-sm);
+  }
+
+  /* Strong overlay for dialogs (matches your current UI) */
+  .overlay-strong {
+    @apply bg-black/60 backdrop-blur-sm;
+  }
+
+  /* Gradient tokens (so .grad-* classes actually paint) */
+  .grad-blue-cyan {
+    background-image: linear-gradient(
+      to top,
+      hsl(var(--grad-blue)),
+      hsl(var(--grad-cyan))
+    );
+  }
+  .grad-purple-pink {
+    background-image: linear-gradient(
+      to top,
+      hsl(var(--grad-purple)),
+      hsl(var(--grad-pink))
+    );
+  }
+  .grad-orange-red {
+    background-image: linear-gradient(
+      to top,
+      hsl(var(--grad-orange)),
+      hsl(var(--grad-red))
+    );
+  }
+  .grad-green-emerald {
+    background-image: linear-gradient(
+      to top,
+      hsl(var(--grad-green)),
+      hsl(var(--grad-emerald))
+    );
+  }
+}

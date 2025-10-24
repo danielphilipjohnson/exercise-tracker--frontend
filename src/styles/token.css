@@ -1,0 +1,97 @@
+:root {
+  /* Gray (slate) */
+  --gray-0: 210 40% 98%;
+  --gray-1: 215 32% 95%;
+  --gray-2: 215 25% 90%;
+  --gray-3: 215 20% 85%;
+  --gray-4: 215 16% 75%;
+  --gray-5: 215 14% 65%;
+  --gray-6: 215 12% 45%;
+  --gray-7: 215 18% 35%;
+  --gray-8: 217 20% 24%;
+  --gray-9: 222 40% 13%;
+
+  /* Blues (activity/minutes) */
+  --blue-5: 215 100% 56%;
+  --blue-6: 215 90% 50%;
+  --cyan-5: 190 90% 50%;
+
+  /* Purples/Pinks (workouts) */
+  --purple-5: 270 90% 60%;
+  --pink-5: 330 85% 57%;
+
+  /* Oranges/Reds (calories/high intensity) */
+  --orange-5: 24 95% 55%;
+  --red-5: 0 85% 55%;
+
+  /* Greens/Emeralds (goals/success) */
+  --green-5: 140 55% 45%;
+  --emerald-5: 160 80% 40%;
+
+  /* Radii */
+  --radius-sm: 0.375rem; /* 6px */
+  --radius-md: 0.5rem; /* 8px */
+  --radius-lg: 1rem; /* 16px */
+  --radius-xl: 1.25rem; /* 20px */
+
+  /* Shadows (layered, subtle for glass) */
+  --shadow-sm: 0 1px 2px hsl(var(--gray-9) / 0.15);
+  --shadow-md: 0 8px 24px hsl(var(--gray-9) / 0.22);
+  --shadow-lg: 0 12px 32px hsl(var(--gray-9) / 0.28);
+
+  /* Motion */
+  --easing-standard: cubic-bezier(0.2, 0.6, 0.2, 1);
+  --dur-fast: 120ms;
+  --dur-med: 240ms;
+  --dur-slow: 360ms;
+
+  --input: var(--gray-4); /* border color for inputs (light) */
+  --input-hover: var(--gray-5); /* hover border for inputs (light) */
+  /* Focus Ring */
+  --ring: 215 100% 56%; /* blue */
+  --ring-offset: 0 0% 100%;
+
+  /* Opacities for frosted panels */
+  --glass-bg: hsl(var(--gray-9) / 0.55);
+  --glass-brd: hsl(var(--gray-8) / 0.65);
+
+  /* Gradient stops (foundations, not semantic yet) */
+  --grad-blue: hsl(var(--blue-6));
+  --grad-cyan: hsl(var(--cyan-5));
+  --grad-purple: hsl(var(--purple-5));
+  --grad-pink: hsl(var(--pink-5));
+  --grad-orange: hsl(var(--orange-5));
+  --grad-red: hsl(var(--red-5));
+  --grad-green: hsl(var(--green-5));
+  --grad-emerald: hsl(var(--emerald-5));
+
+  /* font sizes / line heights as tokens */
+  /* Headings */
+  --fs-h1: 48px;
+  --lh-h1: 56px;
+  --fs-h2: 40px;
+  --lh-h2: 48px;
+  --fs-h3: 32px;
+  --lh-h3: 40px;
+  --fs-h4: 24px;
+  --lh-h4: 32px;
+  --fs-h5: 20px;
+  --lh-h5: 28px;
+  --fs-h6: 16px;
+  --lh-h6: 24px;
+
+  /* Body & misc */
+  --fs-body: 16px;
+  --lh-body: 24px;
+  --fs-lead: 18px;
+  --lh-lead: 28px;
+  --fs-caption: 12px;
+  --lh-caption: 16px;
+  --fs-overline: 12px;
+  --lh-overline: 16px;
+
+  /* tracking */
+  --tracking-tight-1: -0.01em;
+  --tracking-01: 0.1px;
+  --tracking-overline: 0.08em;
+}

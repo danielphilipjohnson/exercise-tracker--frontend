@@ -1,0 +1,10 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import GoalsIsland from "../components/islands/GoalsIsland";
+---
+
+<BaseLayout title="FitTrack – Goals">
+  <div class="max-w-7xl mx-auto">
+    <GoalsIsland client:load />
+  </div>
+</BaseLayout>

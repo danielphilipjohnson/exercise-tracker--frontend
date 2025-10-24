@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+@import "./token.css";
+@import "./theme.css";
+@import "./typography.css";
+@import "./utilities.css";

@@ -1,0 +1,101 @@
+/* Light (also used for system light if you toggle later) */
+:root {
+  /* App */
+  --background: 0 0% 100%;
+  --foreground: 223 84% 5%;
+
+  /* Surfaces (cards, panels) */
+  --surface: var(--gray-1);
+  --surface-2: var(--gray-0);
+  --surface-3: var(--gray-2);
+  --surface-glass: hsl(var(--gray-1) / 0.8);
+
+  /* Text */
+  --text-muted: 220 8% 40%;
+  --text-subtle: 220 10% 50%;
+
+  /* Borders */
+  --border: var(--gray-3);
+
+  /* Brand anchors */
+  --brand: var(--blue-6);
+  --accent: var(--purple-5);
+
+  /* Status */
+  --success: var(--emerald-5);
+  --warning: 45 95% 50%;
+  --danger: var(--red-5);
+  --info: var(--cyan-5);
+
+  /* Chart palette (optional) */
+  --chart-1: var(--blue-6);
+  --chart-2: var(--purple-5);
+  --chart-3: var(--green-5);
+  --chart-4: var(--orange-5);
+  --chart-5: var(--pink-5);
+}
+
+/* Dark mode (matches your current UI) */
+.dark {
+  --background: var(--gray-9);
+  --foreground: 0 0% 100%;
+
+  --surface: var(--gray-8);
+  --surface-2: var(--gray-9);
+  --surface-3: var(--gray-7);
+  --surface-glass: var(--glass-bg);
+
+  --text-muted: 215 12% 72%;
+  --text-subtle: 215 12% 60%;
+
+  --border: var(--gray-8);
+
+  --brand: var(--blue-6);
+  --accent: var(--purple-5);
+
+  --success: var(--emerald-5);
+  --warning: 45 95% 58%;
+  --danger: var(--red-5);
+  --info: var(--cyan-5);
+
+  --chart-1: var(--blue-6);
+  --chart-2: var(--purple-5);
+  --chart-3: var(--green-5);
+  --chart-4: var(--orange-5);
+  --chart-5: var(--pink-5);
+}
+
+/* Tailwind v4 @theme mapping so you can use classes like bg-background, text-muted, etc. */
+@theme inline {
+  --color-background: hsl(var(--background));
+  --color-foreground: hsl(var(--foreground));
+  --color-surface: hsl(var(--surface));
+  --color-surface-2: hsl(var(--surface-2));
+  --color-surface-3: hsl(var(--surface-3));
+  --color-border: hsl(var(--border));
+  --color-muted: hsl(var(--text-muted));
+  --color-subtle: hsl(var(--text-subtle));
+
+  --color-brand: hsl(var(--brand));
+  --color-accent: hsl(var(--accent));
+  --color-success: hsl(var(--success));
+  --color-warning: hsl(var(--warning));
+  --color-danger: hsl(var(--danger));
+  --color-info: hsl(var(--info));
+
+  --color-chart-1: hsl(var(--chart-1));
+  --color-chart-2: hsl(var(--chart-2));
+  --color-chart-3: hsl(var(--chart-3));
+  --color-chart-4: hsl(var(--chart-4));
+  --color-chart-5: hsl(var(--chart-5));
+
+  /* Radii */
+  --radius-sm: var(--radius-sm);
+  --radius-md: var(--radius-md);
+  --radius-lg: var(--radius-lg);
+  --radius-xl: var(--radius-xl);
+
+  --color-input: hsl(var(--input));
+  --color-input-hover: hsl(var(--input-hover));
+  --color-focus: hsl(var(--ring));
+}

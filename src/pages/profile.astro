@@ -1,0 +1,10 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import UserProfileIsland from "../components/islands/UserProfileIsland";
+---
+
+<BaseLayout title="FitTrack – Profile">
+  <div class="max-w-4xl mx-auto p-6">
+    <UserProfileIsland client:load />
+  </div>
+</BaseLayout>

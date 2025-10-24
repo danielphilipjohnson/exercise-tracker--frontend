@@ -1,0 +1,10 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import HistoryIsland from "../components/islands/HistoryIsland";
+---
+
+<BaseLayout title="FitTrack – History">
+  <div class="max-w-7xl mx-auto">
+    <HistoryIsland client:load />
+  </div>
+</BaseLayout>

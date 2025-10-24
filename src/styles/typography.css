@@ -1,0 +1,131 @@
+@layer components {
+  /* Headings */
+  .t-h1 {
+    @apply font-bold;
+    font-size: var(--fs-h1);
+    line-height: var(--lh-h1);
+    letter-spacing: var(--tracking-tight-1);
+  }
+  .t-h2 {
+    @apply font-bold;
+    font-size: var(--fs-h2);
+    line-height: var(--lh-h2);
+    letter-spacing: var(--tracking-tight-1);
+  }
+  .t-h3 {
+    @apply font-bold;
+    font-size: var(--fs-h3);
+    line-height: var(--lh-h3);
+  }
+  .t-h4 {
+    @apply font-bold;
+    font-size: var(--fs-h4);
+    line-height: var(--lh-h4);
+  }
+  .t-h5 {
+    @apply font-semibold;
+    font-size: var(--fs-h5);
+    line-height: var(--lh-h5);
+  }
+  .t-h6 {
+    @apply font-semibold uppercase;
+    font-size: var(--fs-h6);
+    line-height: var(--lh-h6);
+    letter-spacing: 0.04em;
+  }
+
+  /* Body / supporting */
+  .t-body {
+    @apply font-normal;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+  }
+  .t-body-strong {
+    @apply font-semibold;
+    font-size: var(--fs-body);
+    line-height: var(--lh-body);
+  }
+  .t-lead {
+    @apply font-medium;
+    font-size: var(--fs-lead);
+    line-height: var(--lh-lead);
+  }
+
+  .t-caption {
+    @apply font-medium text-muted;
+    font-size: var(--fs-caption);
+    line-height: var(--lh-caption);
+  }
+  .t-overline {
+    @apply font-semibold uppercase text-muted;
+    font-size: var(--fs-overline);
+    line-height: var(--lh-overline);
+    letter-spacing: var(--tracking-overline);
+  }
+
+  .t-code {
+    @apply font-mono px-1.5 py-0.5 rounded-md bg-surface-2 text-foreground/90;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+  .t-link {
+    @apply underline underline-offset-4 decoration-border hover:decoration-brand text-brand;
+  }
+}
+
+/* Skeleton heights to match variants (utility classes) */
+@layer utilities {
+  /* Headings */
+  .sk-h1 {
+    height: 56px;
+  }
+  .sk-h2 {
+    height: 48px;
+  }
+  .sk-h3 {
+    height: 40px;
+  }
+  .sk-h4 {
+    height: 32px;
+  }
+  .sk-h5 {
+    height: 28px;
+  }
+  .sk-h6 {
+    height: 24px;
+  }
+
+  /* Body / supporting */
+  .sk-body {
+    height: 24px;
+  }
+  .sk-body-strong {
+    height: 24px;
+  }
+  .sk-lead {
+    height: 28px;
+  }
+  .sk-caption {
+    height: 16px;
+  }
+  .sk-overline {
+    height: 16px;
+  }
+}
+
+/* src/styles/components/textarea.css (or wherever you keep DS styles) */
+@layer components {
+  .textarea {
+    @apply w-full px-4 py-3 rounded-xl
+      bg-surface/50
+      border border-input
+      text-foreground
+      placeholder:text-muted/70
+      shadow-xs
+      transition-colors
+      focus:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-0 focus-visible:border-focus
+      hover:border-input-hover
+      disabled:opacity-50 disabled:cursor-not-allowed read-only:bg-surface
+      aria-[invalid=true]:border-danger aria-[invalid=true]:focus-visible:ring-danger;
+  }
+}
