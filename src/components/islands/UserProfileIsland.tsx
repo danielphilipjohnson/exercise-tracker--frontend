@@ -35,16 +35,16 @@ function Avatar({ name }: { name: string }) {
   );
 }
 
+import { navItems } from "../../data/navItems";
+
 const logo = (
-  <a href="/app" className="inline-flex items-center gap-2">
+  <a href={navItems[0].href} className="inline-flex items-center gap-2">
     <div className="w-9 h-9 rounded-2xl grad-purple-pink grid place-items-center">
       <Activity className="w-5 h-5 text-white" />
     </div>
     <span className="t-h5">FitTrack</span>
   </a>
 );
-
-import { navItems } from "../../data/navItems";
 
 // ... other code ...
 

@@ -75,7 +75,7 @@ export default function DashboardIsland() {
   }
 
   const logo = (
-    <a href="/app" className="inline-flex items-center gap-2">
+    <a href={navItems[0].href} className="inline-flex items-center gap-2">
       <div className="w-9 h-9 rounded-2xl grad-purple-pink grid place-items-center">
         <Activity className="w-5 h-5 text-white" />
       </div>
