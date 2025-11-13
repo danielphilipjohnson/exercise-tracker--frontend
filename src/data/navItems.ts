@@ -1,6 +1,8 @@
+export const base = "/exercise-tracker--frontend";
+
 export const navItems = [
-  { label: "Dashboard", href: "/dashboard" },
-  { label: "Goals", href: "/goals" },
-  { label: "History", href: "/history" },
-  { label: "Profile", href: "/profile" },
+  { label: "Dashboard", href: `${base}/dashboard` },
+  { label: "Goals", href: `${base}/goals` },
+  { label: "History", href: `${base}/history` },
+  { label: "Profile", href: `${base}/profile` },
 ];
