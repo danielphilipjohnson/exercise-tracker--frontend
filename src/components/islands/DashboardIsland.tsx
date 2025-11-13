@@ -75,11 +75,11 @@ export default function DashboardIsland() {
   }
 
   const logo = (
-    <a href="/" className="inline-flex items-center gap-4">
-      <div className="w-16 h-16 rounded-2xl grad-purple-pink grid place-items-center">
-        <Activity className="w-8 h-8 text-white" />
+    <a href="/app" className="inline-flex items-center gap-2">
+      <div className="w-9 h-9 rounded-2xl grad-purple-pink grid place-items-center">
+        <Activity className="w-5 h-5 text-white" />
       </div>
-      <span className="t-h3">FitTrack</span>
+      <span className="t-h5">FitTrack</span>
     </a>
   );
 
@@ -104,7 +104,7 @@ export default function DashboardIsland() {
   );
 
   return (
-    <div className="p-6 max-w-7xl mx-auto">
+    <>
       <TopNav logo={logo} items={items} cta={cta} right={right} />
 
       {/* Header */}
@@ -211,6 +211,6 @@ export default function DashboardIsland() {
         onOpenChange={setOpen}
         onSubmit={handleAdd}
       />
-    </div>
+    </>
   );
 }
