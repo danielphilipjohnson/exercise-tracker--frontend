@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SeedDemoIsland from '../../components/islands/SeedDemoIsland';
+---
+
+<BaseLayout title="Dev: FitnessDB Seeder">
+  <main class="min-h-[calc(100vh-4rem)] flex items-center justify-center p-6">
+    <div class="w-full max-w-3xl">
+      <SeedDemoIsland client:idle />
+    </div>
+  </main>
+</BaseLayout>
