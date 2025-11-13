@@ -88,15 +88,6 @@ export default function DashboardIsland() {
     item.label === "Dashboard" ? { ...item, active: true } : item,
   );
 
-  const cta = (
-    <Button
-      className="hidden sm:inline-flex gap-2"
-      onClick={() => setOpen(true)}
-    >
-      <Plus className="w-4 h-4" /> Add Exercise
-    </Button>
-  );
-
   const right = (
     <button className="btn btn-ghost size-10 rounded-full" aria-label="Account">
       <User className="w-5 h-5" />
@@ -105,11 +96,11 @@ export default function DashboardIsland() {
 
   return (
     <>
-      <TopNav logo={logo} items={items} cta={cta} right={right} />
+      <TopNav logo={logo} items={items} right={right} />
 
       {/* Header */}
       <div className="mb-8">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3">
             <div>
               <h1 className="text-3xl font-bold bg-gradient-to-r from-foreground to-muted bg-clip-text text-transparent">
@@ -120,6 +111,10 @@ export default function DashboardIsland() {
               </p>
             </div>
           </div>
+
+          <Button className="gap-2" onClick={() => setOpen(true)}>
+            <Plus className="w-4 h-4" /> Add Exercise
+          </Button>
         </div>
       </div>
 
