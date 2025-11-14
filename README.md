@@ -1,131 +1,115 @@
 # 🚀 Exercise Tracker
 
-> A modern web application for tracking exercises, built with Astro, React, and Tailwind CSS.
+A polished **fitness progress tracker** built with **Astro + React** that syncs workouts, goals, and stats locally via **IndexedDB**. It ships with a dashboard, goal management, history filters with pagination, and a responsive dark-themed UI.
 
 ![Astro](https://img.shields.io/badge/Astro-FF5D01?style=for-the-badge&logo=astro&logoColor=white)
 ![React](https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-
-A **lightweight and modern exercise tracking application** built with **Astro** for fast content delivery, **React** for interactive UI components, and **Tailwind CSS** for a utility-first styling approach. This application allows users to **track various exercise types, visualize progress, and manage their fitness goals** with a clean and responsive user interface.
-
----
-
-## 🌟 Features
-
-✔ **Track various exercise types**
-✔ **Visualize progress with intuitive charts**
-✔ **Set and manage fitness goals**
-✔ **User authentication and dashboard**
-✔ **Responsive design for all devices**
-✔ **Modern and interactive UI components with React**
+![Tailwind](https://img.shields.io/badge/Tailwind-06B6D4?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![IndexedDB](https://img.shields.io/badge/IndexedDB-2E2E2E?style=for-the-badge&logo=googlechrome&logoColor=white)
 
 ---
 
-## 🛠 Tech Stack
+## ✨ Highlights
 
-| Technology          | Purpose                                     |
-| ------------------- | ------------------------------------------- |
-| **Astro** 🚀        | Static Site Generator, Islands Architecture |
-| **React** ⚛️        | UI Components                               |
-| **Tailwind CSS** 🎨 | Utility-first CSS Framework                 |
-| **TypeScript** ʦ    | Type-safe JavaScript                        |
-| **ESLint** 🔍       | Code Linting                                |
-| **Prettier** ✨     | Code Formatting                             |
+- **Dashboard snapshot** – surface today’s stats, recent workouts, and goal completion in one view.
+- **Goal management** – create, edit, and “nudge” goal progress with IndexedDB persistence.
+- **History explorer** – filter workouts by text, type, intensity, or date; includes pagination and per-page summaries.
+- **Offline-friendly** – data is cached in the browser; first run seeds demo content automatically.
+- **Accessible UI kit** – reusable components (Panels, Buttons, Switches, etc.) styled with Tailwind utilities.
 
 ---
 
-## 🚀 Getting Started
+## 🧱 Tech Stack
 
-### **1️⃣ Install Prerequisites**
-
-Ensure you have **Node.js** (LTS version recommended) and a package manager like **npm** or **yarn** installed.
+| Layer | Tools |
+| --- | --- |
+| Framework | Astro 5 (Islands) |
+| UI | React 19, Tailwind CSS 4 |
+| Language | TypeScript |
+| Client data | IndexedDB via custom `createFitnessDB` wrapper |
+| Tooling | ESLint, Prettier |
 
 ---
 
-## 🛠 **Installation**
+## 🚦 Getting Started
 
-1. Clone the repository:
+### Prerequisites
+- Node.js 20+ (LTS)
+- npm (ships with Node)
 
-```sh
+### Installation
+```bash
 git clone https://github.com/your-username/exercise-tracker.git
 cd exercise-tracker
-```
-
-2. Install dependencies:
-
-```sh
 npm install
-# or yarn install
 ```
 
-3. Start the development server:
-
-```sh
+### Development
+```bash
 npm run dev
-# or yarn dev
+# opens http://localhost:4321
 ```
 
-The application will be available at `http://localhost:4321`.
-
-4. Build for production:
-
-```sh
+### Production build
+```bash
 npm run build
-# or yarn build
-```
-
-5. Preview the production build:
-
-```sh
 npm run preview
-# or yarn preview
 ```
 
 ---
 
-## 📂 Project Structure
+## 📁 Project Layout
 
 ```
-exercise-tracker/
-├── public/                 # Static assets
-├── src/
-│   ├── components/         # React UI components (islands, ui)
-│   ├── layouts/            # Astro layouts
-│   ├── lib/                # Utility functions
-│   ├── pages/              # Astro pages
-│   ├── styles/             # Global styles and tokens
-│   └── data.ts             # Example data or types
-├── astro.config.mjs        # Astro configuration
-├── package.json            # Project dependencies and scripts
-├── tsconfig.json           # TypeScript configuration
-└── ...
+src/
+├── components/
+│   ├── islands/       # React islands (Dashboard, Goals, History, etc.)
+│   └── ui/            # Shared UI primitives
+├── data/              # Navigation + seed data
+├── lib/               # IndexedDB client, helpers
+├── pages/             # Astro routes (dashboard, goals, history, profile)
+├── styles/            # Theme + utility layers
+└── tokens/            # Design tokens
 ```
 
 ---
 
-## 🧪 **Testing**
-
-This project uses ESLint for linting and Prettier for formatting. You can run them with:
-
-```sh
-npm run lint
-npm run format
+## 🧪 Linting & Formatting
+```bash
+npm run lint    # ESLint (TS, React, Astro)
+npm run format  # Prettier
 ```
 
 ---
 
-## 🤝 **Contributing**
-
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/YourFeature`)
-3. Commit your changes (`git commit -m 'feat: Add YourFeature'`)
-4. Push to the branch (`git push origin feature/YourFeature`)
-5. Open a Pull Request
+## 🔍 Notable TODOs
+- Improve filter button spacing on very small screens.
+- Rework dark-mode token overrides (currently inconsistent on some panels).
 
 ---
 
-## 🔗 **Contact**
+## 🤝 Contributing
+1. Fork the repo
+2. Create a branch: `git checkout -b feature/my-feature`
+3. Commit: `git commit -m "feat: add my feature"`
+4. Push & open a PR
 
-- GitHub: [your-github-profile](https://github.com/your-username)
-- Portfolio/Blog: [your-portfolio-or-blog](https://your-website.com)
+---
+
+## 🎬 Selling This as a Demo Piece
+- **End-to-end UX story**: visitors land on a branded auth screen, can skip login, and immediately explore dashboard, goals, and history flows—perfect for interviews or product walk-throughs.
+- **Offline-ready data layer**: custom IndexedDB client showcases SPA persistence without a backend, mirroring real-world state management and seeding strategies.
+- **Modern stack breadth**: Astro SSR + React 19 islands + Tailwind 4 demonstrates comfort with contemporary front-end architecture, linting, and TypeScript tooling.
+- **Interaction depth**: responsive cards, mini charts, goal nudging, filterable/paginated history, and error/loading states highlight attention to detail beyond static UI.
+- **Reusable design system**: bespoke Panel/Button/Switch/etc. components prove you can craft and scale a coherent design language.
+
+Use it as a live portfolio piece: deploy to your hosting of choice, pair it with screenshots/GIFs, and link this README for recruiters or clients.
+
+---
+
+## 📬 Contact
+- GitHub: [danielphilipjohnson](https://github.com/danielphilipjohnson/exercise-tracker--frontend)
+- Blog: [danielphilipjohnson.com](https://danielphilipjohnson.com/blog)
+
+Happy tracking! 🏃‍♀️
