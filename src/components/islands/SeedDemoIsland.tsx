@@ -15,6 +15,7 @@ export default function SeedDemoIsland() {
     return {
       defs: result.statDefs.length,
       goals: result.goals.length,
+      workouts: result.workouts.length,
       today: result.todayStats.length,
       entries: result.rangeStats.length,
       window:
@@ -47,7 +48,7 @@ export default function SeedDemoIsland() {
     try {
       const db = createFitnessDB();
       await db.init();
-      await db.importJSON({ stat_defs: [], stats: [], goals: [] });
+      await db.importJSON({ stat_defs: [], stats: [], goals: [], workouts: [] });
       setResult(null);
       setMessage("All FitnessDB records removed");
     } catch (err) {
@@ -94,6 +95,7 @@ export default function SeedDemoIsland() {
             <ul className="text-muted list-disc list-inside space-y-1">
               <li>{summary.defs} stat definition(s)</li>
               <li>{summary.goals} goal(s)</li>
+              <li>{summary.workouts} workout(s)</li>
               <li>{summary.today} card(s) for today</li>
               <li>{summary.entries} historical entries</li>
               {summary.window && <li>Range: {summary.window}</li>}

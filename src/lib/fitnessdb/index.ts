@@ -49,6 +49,18 @@ export interface GoalItem {
   updatedAt: number;
 }
 
+export interface WorkoutItem {
+  id: string;
+  name: string;
+  duration: string;
+  calories: number;
+  type: string;
+  intensity: string;
+  notes?: string;
+  createdAt: number;
+  updatedAt: number;
+}
+
 export interface Settings {
   retentionDays: number;
   tzMode: "device";
@@ -68,17 +80,23 @@ export interface FitnessDB {
   getGoal(id: string): Promise<GoalItem | undefined>;
   listGoals(): Promise<GoalItem[]>;
   deleteGoal(id: string): Promise<void>;
+  seedWorkouts(workouts: WorkoutItem[]): Promise<void>;
+  upsertWorkout(workout: WorkoutItem): Promise<void>;
+  listWorkouts(): Promise<WorkoutItem[]>;
+  deleteWorkout(id: string): Promise<void>;
   purgeOldStats(retentionDays?: number): Promise<number>;
   exportJSON(): Promise<{
     stat_defs: StatDef[];
     stats: StatRecord[];
     goals: GoalItem[];
+    workouts: WorkoutItem[];
     settings: Settings;
   }>;
   importJSON(payload: {
     stat_defs?: StatDef[];
     stats?: StatRecord[];
     goals?: GoalItem[];
+    workouts?: WorkoutItem[];
     settings?: Partial<Settings>;
   }): Promise<void>;
 }
@@ -296,6 +314,61 @@ export function createFitnessDB(): FitnessDB {
     });
   }
 
+  async function seedWorkouts(seed: WorkoutItem[]) {
+    if (!seed.length) return;
+    const db = await getDB();
+    await runTransaction(db, [STORES.WORKOUTS], "readwrite", async (_, stores) => {
+      const store = stores[STORES.WORKOUTS];
+      await Promise.all(
+        seed.map((workout) =>
+          requestToPromise(
+            store.put({
+              id: workout.id ?? crypto.randomUUID(),
+              name: workout.name,
+              duration: workout.duration,
+              calories: workout.calories,
+              type: workout.type,
+              intensity: workout.intensity,
+              createdAt: workout.createdAt ?? Date.now(),
+              updatedAt: workout.updatedAt ?? Date.now(),
+            }),
+          ),
+        ),
+      );
+    });
+  }
+
+  async function upsertWorkout(workout: WorkoutItem) {
+    const db = await getDB();
+    await runTransaction(db, [STORES.WORKOUTS], "readwrite", async (_, stores) => {
+      const store = stores[STORES.WORKOUTS];
+      const existing = (await requestToPromise(store.get(workout.id))) as WorkoutItem | undefined;
+      const now = Date.now();
+      await requestToPromise(
+        store.put({
+          ...workout,
+          createdAt: existing?.createdAt ?? workout.createdAt ?? now,
+          updatedAt: now,
+        }),
+      );
+    });
+  }
+
+  async function listWorkouts() {
+    const db = await getDB();
+    return runTransaction(db, [STORES.WORKOUTS], "readonly", async (_, stores) => {
+      const items = (await requestToPromise(stores[STORES.WORKOUTS].getAll())) as WorkoutItem[];
+      return items.sort((a, b) => b.createdAt - a.createdAt);
+    });
+  }
+
+  async function deleteWorkout(id: string) {
+    const db = await getDB();
+    await runTransaction(db, [STORES.WORKOUTS], "readwrite", async (_, stores) => {
+      await requestToPromise(stores[STORES.WORKOUTS].delete(id));
+    });
+  }
+
   async function purgeOldStats(retentionDays?: number) {
     const db = await getDB();
     const settings = await readSettings(db);
@@ -328,7 +401,7 @@ export function createFitnessDB(): FitnessDB {
 
   async function exportJSON() {
     const db = await getDB();
-    const [statDefs, stats, goals, settings] = await Promise.all([
+    const [statDefs, stats, goals, workouts, settings] = await Promise.all([
       runTransaction(db, [STORES.STAT_DEFS], "readonly", async (_, stores) => {
         return (await requestToPromise(stores[STORES.STAT_DEFS].getAll())) as StatDef[];
       }),
@@ -338,16 +411,20 @@ export function createFitnessDB(): FitnessDB {
       runTransaction(db, [STORES.GOALS], "readonly", async (_, stores) => {
         return (await requestToPromise(stores[STORES.GOALS].getAll())) as GoalItem[];
       }),
+      runTransaction(db, [STORES.WORKOUTS], "readonly", async (_, stores) => {
+        return (await requestToPromise(stores[STORES.WORKOUTS].getAll())) as WorkoutItem[];
+      }),
       readSettings(db),
     ]);
 
-    return { stat_defs: statDefs, stats, goals, settings };
+    return { stat_defs: statDefs, stats, goals, workouts, settings };
   }
 
   async function importJSON(payload: {
     stat_defs?: StatDef[];
     stats?: StatRecord[];
     goals?: GoalItem[];
+    workouts?: WorkoutItem[];
     settings?: Partial<Settings>;
   }) {
     const db = await getDB();
@@ -391,6 +468,19 @@ export function createFitnessDB(): FitnessDB {
       });
     }
 
+    if (payload.workouts) {
+      await runTransaction(db, [STORES.WORKOUTS], "readwrite", async (_, stores) => {
+        const store = stores[STORES.WORKOUTS];
+        if (!payload.workouts!.length) {
+          await requestToPromise(store.clear());
+          return;
+        }
+        await Promise.all(
+          payload.workouts!.map((record) => requestToPromise(store.put(record))),
+        );
+      });
+    }
+
     if (payload.settings) {
       await writeSettings(db, { ...DEFAULT_SETTINGS, ...payload.settings });
     }
@@ -410,6 +500,10 @@ export function createFitnessDB(): FitnessDB {
     getGoal,
     listGoals,
     deleteGoal,
+    seedWorkouts,
+    upsertWorkout,
+    listWorkouts,
+    deleteWorkout,
     purgeOldStats,
     exportJSON,
     importJSON,
@@ -481,6 +575,19 @@ function createNoopClient(): FitnessDB {
       return [];
     },
     async deleteGoal() {
+      warn();
+    },
+    async seedWorkouts() {
+      warn();
+    },
+    async upsertWorkout() {
+      warn();
+    },
+    async listWorkouts() {
+      warn();
+      return [];
+    },
+    async deleteWorkout() {
       warn();
     },
     async purgeOldStats() {

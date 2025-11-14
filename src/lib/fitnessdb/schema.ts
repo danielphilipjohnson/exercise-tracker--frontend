@@ -1,11 +1,12 @@
 export const DB_NAME = "astro-fitness-db";
-export const DB_VERSION = 3;
+export const DB_VERSION = 4;
 
 export const STORES = {
   STAT_DEFS: "stat_defs",
   STATS: "stats",
   GOALS: "goals",
   META: "meta",
+  WORKOUTS: "workouts",
 } as const;
 
 function getUpgradeTransaction(event: IDBVersionChangeEvent) {
@@ -56,6 +57,13 @@ export function upgrade(db: IDBDatabase, oldVersion: number, event: IDBVersionCh
 
     if (needsLabelKey) {
       statDefsStore?.createIndex("labelKey", "labelKey", { unique: true });
+    }
+  }
+
+  if (oldVersion < 4) {
+    if (!db.objectStoreNames.contains(STORES.WORKOUTS)) {
+      const workouts = db.createObjectStore(STORES.WORKOUTS, { keyPath: "id" });
+      workouts.createIndex("createdAt", "createdAt", { unique: false });
     }
   }
 }

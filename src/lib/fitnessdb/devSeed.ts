@@ -1,4 +1,11 @@
-import { createFitnessDB, type FitnessDB, type GoalItem, type StatDef, type StatInput } from "./index";
+import {
+  createFitnessDB,
+  type FitnessDB,
+  type GoalItem,
+  type StatDef,
+  type StatInput,
+  type WorkoutItem,
+} from "./index";
 
 export interface SeedOptions {
   days?: number;
@@ -10,6 +17,7 @@ export interface SeedResult {
   goals: GoalItem[];
   todayStats: Awaited<ReturnType<FitnessDB["getTodayStats"]>>;
   rangeStats: Awaited<ReturnType<FitnessDB["getRangeStats"]>>;
+  workouts: WorkoutItem[];
 }
 
 const demoStatDefs: Array<Pick<StatDef, "label" | "iconKey" | "gradient">> = [
@@ -18,43 +26,88 @@ const demoStatDefs: Array<Pick<StatDef, "label" | "iconKey" | "gradient">> = [
   { label: "Workouts", iconKey: "dumbbell", gradient: "grad-purple-pink" },
 ];
 
+const timestamp = () => Date.now();
+
 const demoGoals: GoalItem[] = [
   {
     id: "goal-active-minutes",
-    label: "Active minutes",
+    label: "Active Minutes",
     type: "Minutes",
     value: 45,
     max: 60,
     unit: "min",
     variant: "brand",
     remind: true,
-    notes: "15-minute HIIT to finish",
-    createdAt: Date.now(),
-    updatedAt: Date.now(),
+    notes: "Evening walk to finish",
+    createdAt: timestamp(),
+    updatedAt: timestamp(),
   },
   {
     id: "goal-calories",
-    label: "Calories burned",
+    label: "Calories",
     type: "Calories",
     value: 820,
     max: 1000,
     unit: "kcal",
     variant: "danger",
     remind: false,
-    createdAt: Date.now(),
-    updatedAt: Date.now(),
+    createdAt: timestamp(),
+    updatedAt: timestamp(),
   },
   {
-    id: "goal-workouts",
-    label: "Workouts this week",
-    type: "Workouts",
-    value: 3,
-    max: 4,
+    id: "goal-steps",
+    label: "Steps",
+    type: "Steps",
+    value: 7234,
+    max: 10000,
     unit: "",
+    variant: "success",
+    remind: false,
+    createdAt: timestamp(),
+    updatedAt: timestamp(),
+  },
+  {
+    id: "goal-water",
+    label: "Water Intake",
+    type: "Water",
+    value: 6,
+    max: 8,
+    unit: "glasses",
     variant: "info",
-    remind: true,
-    createdAt: Date.now(),
-    updatedAt: Date.now(),
+    remind: false,
+    createdAt: timestamp(),
+    updatedAt: timestamp(),
+  },
+];
+
+const demoWorkouts: Array<Omit<WorkoutItem, "id" | "createdAt" | "updatedAt" >> = [
+  {
+    name: "Morning Run",
+    duration: "45 min",
+    calories: 420,
+    type: "Cardio",
+    intensity: "High",
+  },
+  {
+    name: "Upper Body",
+    duration: "60 min",
+    calories: 380,
+    type: "Strength",
+    intensity: "Medium",
+  },
+  {
+    name: "Yoga Flow",
+    duration: "30 min",
+    calories: 150,
+    type: "Flexibility",
+    intensity: "Low",
+  },
+  {
+    name: "HIIT Session",
+    duration: "25 min",
+    calories: 310,
+    type: "Cardio",
+    intensity: "High",
   },
 ];
 
@@ -74,11 +127,13 @@ export async function seedDemoFitnessData(opts: SeedOptions = {}): Promise<SeedR
 
   const statDefs = await ensureStatDefs(db);
   await seedGoals(db);
+  await seedWorkouts(db);
   const rangeStats = await seedStatsSeries(db, statDefs, opts.days ?? 5);
   const todayStats = await db.getTodayStats();
   const goals = await db.listGoals();
+  const workouts = await db.listWorkouts();
 
-  return { statDefs, goals, todayStats, rangeStats };
+  return { statDefs, goals, todayStats, rangeStats, workouts };
 }
 
 async function ensureStatDefs(db: FitnessDB) {
@@ -102,6 +157,17 @@ async function ensureStatDefs(db: FitnessDB) {
 
 async function seedGoals(db: FitnessDB) {
   await Promise.all(demoGoals.map((goal) => db.upsertGoal(goal)));
+}
+
+async function seedWorkouts(db: FitnessDB) {
+  await db.seedWorkouts(
+    demoWorkouts.map((workout) => ({
+      id: crypto.randomUUID(),
+      ...workout,
+      createdAt: timestamp(),
+      updatedAt: timestamp(),
+    })),
+  );
 }
 
 async function seedStatsSeries(db: FitnessDB, statDefs: StatDef[], days: number) {
@@ -144,7 +210,7 @@ function buildStatInput(def: StatDef | undefined, value: number, change: string)
 
 async function clearStores(db: FitnessDB) {
   const snapshot = await db.exportJSON();
-  await db.importJSON({ stat_defs: [], stats: [], goals: [] });
+  await db.importJSON({ stat_defs: [], stats: [], goals: [], workouts: [] });
   return snapshot;
 }
 
@@ -155,6 +221,7 @@ export async function logDemoFitnessSeed(opts?: SeedOptions) {
   console.log("Goals", result.goals);
   console.log("Today's stats", result.todayStats);
   console.log("Range stats", result.rangeStats);
+  console.log("Workouts", result.workouts);
   console.groupEnd();
   return result;
 }
