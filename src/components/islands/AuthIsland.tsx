@@ -2,13 +2,13 @@ import { Activity } from "lucide-react";
 import {
   Panel,
   Tabs,
-
   Divider,
   SocialButton,
   BrandHeader,
 } from "../../components/ui";
 import { LoginForm } from "../../components/auth/LoginForm";
 import { SignupForm } from "../../components/auth/SignupForm";
+import { base } from "../../data/navItems";
 
 import { useState } from "react";
 import React from "react";
@@ -23,13 +23,19 @@ export default function AuthIsland() {
     password: "",
   });
 
+  const appHome = `${base}/dashboard`;
+
+  function enterApp() {
+    window.location.href = appHome;
+  }
+
   function submitLogin(e: React.FormEvent) {
     e.preventDefault();
-    window.location.href = "/dashboard";
+    enterApp();
   }
   function submitSignup(e: React.FormEvent) {
     e.preventDefault();
-    window.location.href = "/dashboard";
+    enterApp();
   }
 
   return (
@@ -60,11 +66,22 @@ export default function AuthIsland() {
           )}
         </Panel>
 
+        <div className="mt-4 text-center">
+          <button
+            type="button"
+            className="text-sm font-semibold text-brand hover:underline"
+            onClick={enterApp}
+          >
+            Continue without logging in
+          </button>
+        </div>
+
         <div className="mt-6">
           <Divider>Or continue with</Divider>
 
           <div className="grid grid-cols-2 gap-3 mt-6">
             <SocialButton
+              onClick={enterApp}
               icon={
                 <svg className="w-5 h-5" viewBox="0 0 24 24">
                   <path
@@ -90,6 +107,7 @@ export default function AuthIsland() {
             </SocialButton>
 
             <SocialButton
+              onClick={enterApp}
               icon={
                 <svg
                   className="w-5 h-5"
