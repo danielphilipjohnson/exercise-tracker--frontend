@@ -33,7 +33,6 @@ import {
 } from "./goals/helpers";
 
 
-// --- nav slots
 import { navItems } from "../../data/navItems";
 
 const logo = (
@@ -44,8 +43,6 @@ const logo = (
     <span className="t-h5">FitTrack</span>
   </a>
 );
-
-// ... other code ...
 
 const items = navItems.map((item) =>
   item.label === "Goals" ? { ...item, active: true } : item,
@@ -67,7 +64,6 @@ export default function GoalsIsland() {
   }
   const [weeklyData, setWeeklyData] = React.useState(fallbackWeekly);
 
-  // add goal dialog state
   const [open, setOpen] = React.useState(false);
   const [form, setForm] = React.useState({
     label: "",
@@ -140,7 +136,6 @@ export default function GoalsIsland() {
     };
   }, []);
 
-  // quick KPI
   const completed = goals.filter((g) => g.value >= g.max).length;
 
   function persistGoal(goal: GoalRecord, opts?: { refetch?: boolean }) {
@@ -508,7 +503,6 @@ export default function GoalsIsland() {
   );
 }
 
-// tiny icon shim so we don't re-import in the dialog header
 function XIcon() {
   return (
     <svg

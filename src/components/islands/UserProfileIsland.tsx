@@ -46,8 +46,6 @@ const logo = (
   </a>
 );
 
-// ... other code ...
-
 const items = navItems.map((item) =>
   item.label === "Profile" ? { ...item, active: true } : item,
 );
@@ -83,9 +81,9 @@ export default function UserProfileIsland() {
   async function handleSave(e: React.FormEvent) {
     e.preventDefault();
     setSaving(true);
-    // mock latency
+
     await new Promise((r) => setTimeout(r, 900));
-    // here you’d call your API; we just log for now
+    
     console.log("Saved profile (mock):", form);
     setSaving(false);
   }

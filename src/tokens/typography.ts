@@ -1,4 +1,3 @@
-// src/tokens/typography.ts
 export const typography = {
   smallReg: "t-small-reg",
   small: "t-small",

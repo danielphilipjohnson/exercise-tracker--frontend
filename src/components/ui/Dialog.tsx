@@ -15,19 +15,16 @@ export function Dialog({
   const contentRef = React.useRef<HTMLDivElement | null>(null);
   const previouslyFocused = React.useRef<HTMLElement | null>(null);
 
-  // Keep latest onClose in a ref so the keydown handler stays stable
   const onCloseRef = React.useRef(onClose);
   React.useEffect(() => {
     onCloseRef.current = onClose;
   }, [onClose]);
 
-  // ✅ Run only when `open` flips true/false
   React.useEffect(() => {
     if (!open) return;
 
     previouslyFocused.current = document.activeElement as HTMLElement | null;
 
-    // Only move focus if it's NOT already inside the dialog
     const alreadyInside = contentRef.current?.contains(document.activeElement);
     if (!alreadyInside) {
       const firstFocusable = contentRef.current?.querySelector<HTMLElement>(
@@ -43,15 +40,13 @@ export function Dialog({
 
     return () => {
       document.removeEventListener("keydown", onKey);
-      // restore focus to the opener
       previouslyFocused.current?.focus?.();
     };
-  }, [open]); // <-- only depends on `open`
+  }, [open]);
 
   if (!open) return null;
 
   const handleBackdropClick = (e: React.MouseEvent<HTMLDivElement>) => {
-    // Close only when clicking the backdrop itself
     if (e.target === e.currentTarget) onCloseRef.current();
   };
 

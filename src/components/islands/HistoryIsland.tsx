@@ -28,7 +28,6 @@ import {
 import { Text } from "../../components/ui/Text";
 import { createFitnessDB, type WorkoutItem } from "../../lib/fitnessdb";
 
-// --- mock data ---------------------------------------------------
 type Intensity = "Low" | "Medium" | "High";
 type Type = "Cardio" | "Strength" | "Flexibility" | "Sports";
 
@@ -118,7 +117,6 @@ const weekly = [
   { label: "Sun", value: 55 },
 ];
 
-// --- helpers -----------------------------------------------------
 function groupByDate(items: Workout[]) {
   const map = new Map<string, Workout[]>();
   for (const w of items) {
@@ -189,7 +187,6 @@ const intensityMeta: Record<Exclude<Intensity, "">, { tone: "success" | "warning
   High: { tone: "danger", Icon: Flame },
 };
 
-// --- nav slots ---------------------------------------------------
 import { navItems } from "../../data/navItems";
 
 const logo = (
@@ -210,7 +207,6 @@ const right = (
   </button>
 );
 
-// --- main island -------------------------------------------------
 export default function HistoryIsland() {
   const [query, setQuery] = React.useState("");
   const [type, setType] = React.useState<Type | "">("");

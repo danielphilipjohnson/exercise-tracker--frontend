@@ -46,7 +46,7 @@ export interface BrandHeaderProps
   /** Optional emoji/SVG/React icon */
   icon?: ReactNode;
   /** Gradient/background classes for the icon chip */
-  iconGradientClassName?: string; // e.g. "grad-purple-pink"
+  iconGradientClassName?: string;
   /** Override title Text variant (defaults depend on size) */
   titleVariant?: Parameters<typeof Text>[0]["variant"];
   /** Override subtitle Text variant */

@@ -47,8 +47,10 @@ export function TopNav({
       </div>
 
       <div className="flex items-center gap-2">
-        {cta}
-        {right}
+        <a href={items[3].href} >
+          {cta}
+          {right}
+        </a>
       </div>
     </div>
   );

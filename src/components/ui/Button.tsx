@@ -3,7 +3,6 @@ import { cn } from "../../lib/cn";
 import { forwardRef, type ButtonHTMLAttributes, type ReactNode } from "react";
 
 const buttonVariants = cva(
-  // base
   "inline-flex items-center justify-center font-semibold rounded-xl transition \
    [transition-property:transform,filter,box-shadow] duration-200 \
    shadow-[0_1px_2px_hsl(0_0%_0%/.15)] disabled:opacity-60 disabled:pointer-events-none \

@@ -9,8 +9,8 @@ export interface PasswordToggleButtonProps
   /** called when user toggles */
   onToggle: (boolean) => void;
   /** accessible labels (optional overrides) */
-  labelShow?: string; // e.g. "Show password"
-  labelHide?: string; // e.g. "Hide password"
+  labelShow?: string;
+  labelHide?: string;
   /** icon size in tailwind (w-5 h-5 by default) */
   iconClassName?: string;
 }

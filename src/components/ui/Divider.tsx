@@ -41,14 +41,12 @@ export function Divider({
 }) {
   return (
     <div className={cn("relative my-4", inset && "mx-6", className)}>
-      {/* line */}
       <div className="absolute inset-0 flex items-center" aria-hidden="true">
         <div
           className={cn("w-full border-t", toneBorder[tone], lineClassName)}
         />
       </div>
 
-      {/* label */}
       <div
         className={cn(
           "relative flex text-sm",
@@ -62,7 +60,7 @@ export function Divider({
         <span
           className={cn(
             "px-3 bg-background rounded",
-            "leading-none", // avoid vertical jitter
+            "leading-none",
             toneText[tone],
             labelClassName,
           )}
