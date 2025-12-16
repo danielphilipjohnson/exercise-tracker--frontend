@@ -38,15 +38,13 @@ const thumb = cva(
       },
       state: {
         off: "translate-x-0",
-        // translate distances tuned to track widths
-        on: "", // set per-size below
+        on: "",
       },
     },
     defaultVariants: { size: "md", state: "off" },
   },
 );
 
-// per-size translate distances
 const onTranslateBySize: Record<
   NonNullable<VariantProps<typeof track>["size"]>,
   string
@@ -88,7 +86,6 @@ export const Switch = React.forwardRef<HTMLButtonElement, SwitchProps>(
     },
     ref,
   ) => {
-    // Controlled/uncontrolled
     const isControlled = typeof checked === "boolean";
     const [internal, setInternal] = React.useState(!!defaultChecked);
     const isOn = isControlled ? (checked as boolean) : internal;

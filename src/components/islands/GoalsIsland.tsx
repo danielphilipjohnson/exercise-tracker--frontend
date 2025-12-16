@@ -17,90 +17,32 @@ import {
   BarsMiniChart,
 } from "../../components/ui";
 import { Text } from "../../components/ui/Text";
+import { createFitnessDB } from "../../lib/fitnessdb";
+import {
+  type GoalType,
+  type GoalRecord,
+  fallbackWeekly,
+  typeMeta,
+  DAY_MS,
+  materializeGoal,
+  seedDefaultGoals,
+  buildWeeklyGoalSeries,
+  serializeGoal,
+  clamp,
+  toYYYYMMDDLocal,
+} from "./goals/helpers";
 
-type GoalType = "Minutes" | "Calories" | "Workouts" | "Water";
-type Variant = "brand" | "success" | "warning" | "danger" | "info";
 
-type GoalItem = {
-  id: string;
-  label: string;
-  type: GoalType;
-  value: number; // current
-  max: number; // target
-  unit: string; // e.g. "min", "kcal"
-  variant: Variant;
-  remind: boolean;
-  notes?: string;
-};
+import { navItems } from "../../data/navItems";
 
-// --- mock weekly for the small chart
-const weekly = [
-  { label: "Mon", value: 65 },
-  { label: "Tue", value: 80 },
-  { label: "Wed", value: 45 },
-  { label: "Thu", value: 90 },
-  { label: "Fri", value: 70 },
-  { label: "Sat", value: 100 },
-  { label: "Sun", value: 55 },
-];
-
-// --- initial sample goals
-const seed: GoalItem[] = [
-  {
-    id: "g1",
-    label: "Active minutes",
-    type: "Minutes",
-    value: 45,
-    max: 60,
-    unit: "min",
-    variant: "brand",
-    remind: true,
-    notes: "Evening walk to finish.",
-  },
-  {
-    id: "g2",
-    label: "Calories burned",
-    type: "Calories",
-    value: 820,
-    max: 1000,
-    unit: "kcal",
-    variant: "danger",
-    remind: false,
-  },
-  {
-    id: "g3",
-    label: "Workouts this week",
-    type: "Workouts",
-    value: 3,
-    max: 4,
-    unit: "",
-    variant: "info",
-    remind: true,
-  },
-  {
-    id: "g4",
-    label: "Water intake",
-    type: "Water",
-    value: 6,
-    max: 8,
-    unit: "glasses",
-    variant: "success",
-    remind: false,
-  },
-];
-
-// --- nav slots
 const logo = (
-  <a href="/app" className="inline-flex items-center gap-2">
+  <a href={navItems[0].href} className="inline-flex items-center gap-2">
     <div className="w-9 h-9 rounded-2xl grad-purple-pink grid place-items-center">
       <Activity className="w-5 h-5 text-white" />
     </div>
     <span className="t-h5">FitTrack</span>
   </a>
 );
-import { navItems } from "../../data/navItems";
-
-// ... other code ...
 
 const items = navItems.map((item) =>
   item.label === "Goals" ? { ...item, active: true } : item,
@@ -112,9 +54,16 @@ const right = (
 );
 
 export default function GoalsIsland() {
-  const [goals, setGoals] = React.useState<GoalItem[]>(seed);
+  const [goals, setGoals] = React.useState<GoalRecord[]>([]);
+  const [loadingGoals, setLoadingGoals] = React.useState(true);
+  const [status, setStatus] = React.useState<string | null>(null);
+  const [error, setError] = React.useState<string | null>(null);
+  const dbRef = React.useRef<ReturnType<typeof createFitnessDB> | null>(null);
+  if (typeof window !== "undefined" && !dbRef.current) {
+    dbRef.current = createFitnessDB();
+  }
+  const [weeklyData, setWeeklyData] = React.useState(fallbackWeekly);
 
-  // add goal dialog state
   const [open, setOpen] = React.useState(false);
   const [form, setForm] = React.useState({
     label: "",
@@ -124,38 +73,133 @@ export default function GoalsIsland() {
     remind: true,
   });
 
-  // quick KPI
+  const refreshGoalsFromDb = React.useCallback(async () => {
+    const db = dbRef.current;
+    if (!db) return;
+    try {
+      const data = await db.listGoals();
+      setGoals(data.map(materializeGoal));
+    } catch (err) {
+      console.error(err);
+    }
+  }, []);
+  React.useEffect(() => {
+    if (typeof window === "undefined") return;
+    const db = dbRef.current ?? createFitnessDB();
+    dbRef.current = db;
+    let cancelled = false;
+
+    (async () => {
+      try {
+        await db.init();
+        const now = new Date();
+        const startDate = toYYYYMMDDLocal(new Date(now.getTime() - 6 * DAY_MS));
+        const endDate = toYYYYMMDDLocal(now);
+
+        let [goalItems, statItems, workoutItems] = await Promise.all([
+          db.listGoals(),
+          db.getRangeStats(startDate, endDate),
+          db.listWorkouts(),
+        ]);
+
+        if (!goalItems.length) {
+          goalItems = await seedDefaultGoals(db);
+        }
+
+        if (!cancelled) {
+          const materialized = goalItems.map(materializeGoal);
+          setGoals(materialized);
+          setStatus(
+            materialized.length
+              ? `Loaded ${materialized.length} goals from IndexedDB`
+              : "No goals available",
+          );
+          const weeklySeries = buildWeeklyGoalSeries(statItems, workoutItems);
+          if (weeklySeries.length) {
+            setWeeklyData(weeklySeries);
+          }
+        }
+      } catch (err) {
+        if (!cancelled) {
+          console.error(err);
+          setError((err as Error).message ?? "Failed to load goals");
+        }
+      } finally {
+        if (!cancelled) {
+          setLoadingGoals(false);
+        }
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
   const completed = goals.filter((g) => g.value >= g.max).length;
 
+  function persistGoal(goal: GoalRecord, opts?: { refetch?: boolean }) {
+    const db = dbRef.current;
+    if (!db) return;
+    db
+      .upsertGoal(serializeGoal(goal))
+      .then(() => (opts?.refetch ? refreshGoalsFromDb() : undefined))
+      .catch((err) => {
+        console.error(err);
+        setError((err as Error).message ?? "Failed to save goal");
+      });
+  }
+
   function nudge(id: string, delta: number) {
-    setGoals((prev) =>
-      prev.map((g) =>
-        g.id === id ? { ...g, value: Math.max(0, g.value + delta) } : g,
-      ),
-    );
+    const goal = goals.find((g) => g.id === id);
+    if (!goal) return;
+
+    const maxValue = goal.max > 0 ? goal.max : Number.MAX_SAFE_INTEGER;
+    const nextValue = clamp(goal.value + delta, 0, maxValue);
+    if (nextValue === goal.value) return;
+
+    const updatedGoal: GoalRecord = {
+      ...goal,
+      value: nextValue,
+      updatedAt: Date.now(),
+    };
+
+    setGoals((prev) => prev.map((g) => (g.id === id ? updatedGoal : g)));
+    persistGoal(updatedGoal, { refetch: true });
   }
 
   function toggleRemind(id: string, next: boolean) {
+    let nextGoal: GoalRecord | null = null;
     setGoals((prev) =>
-      prev.map((g) => (g.id === id ? { ...g, remind: next } : g)),
+      prev.map((g) => {
+        if (g.id !== id) return g;
+        const updated = { ...g, remind: next, updatedAt: Date.now() };
+        nextGoal = updated;
+        return updated;
+      }),
     );
+    if (nextGoal) persistGoal(nextGoal, { refetch: true });
   }
 
   function remove(id: string) {
     setGoals((prev) => prev.filter((g) => g.id !== id));
+    const db = dbRef.current;
+    if (!db) return;
+    db
+      .deleteGoal(id)
+      .then(refreshGoalsFromDb)
+      .catch((err) => {
+        console.error(err);
+        setError((err as Error).message ?? "Failed to remove goal");
+      });
   }
 
-  function submit(e: React.FormEvent) {
+  async function submit(e: React.FormEvent) {
     e.preventDefault();
-    const typeUnits: Record<GoalType, { unit: string; variant: Variant }> = {
-      Minutes: { unit: "min", variant: "brand" },
-      Calories: { unit: "kcal", variant: "danger" },
-      Workouts: { unit: "", variant: "info" },
-      Water: { unit: "glasses", variant: "success" },
-    };
-    const meta = typeUnits[form.type];
+    const meta = typeMeta[form.type];
+    const now = Date.now();
 
-    const newGoal: GoalItem = {
+    const newGoal: GoalRecord = {
       id: crypto.randomUUID(),
       label: form.label || form.type,
       type: form.type,
@@ -165,11 +209,16 @@ export default function GoalsIsland() {
       variant: meta.variant,
       remind: form.remind,
       notes: form.notes || "",
+      createdAt: now,
+      updatedAt: now,
     };
     setGoals((p) => [newGoal, ...p]);
     setOpen(false);
     setForm({ label: "", type: "Minutes", max: "", notes: "", remind: true });
+    persistGoal(newGoal, { refetch: true });
   }
+
+  const isReady = !loadingGoals;
 
   return (
     <>
@@ -196,6 +245,20 @@ export default function GoalsIsland() {
             <Plus className="w-4 h-4" /> Add Goal
           </Button>
         </div>
+
+        {(status || error || loadingGoals) && (
+          <Panel>
+            <p className="text-sm font-medium">Status</p>
+            <p className="text-sm text-muted mt-1">
+              {loadingGoals ? "Loading goals from IndexedDB..." : status || error}
+            </p>
+            {error && (
+              <p className="text-sm text-danger mt-2">
+                {error}
+              </p>
+            )}
+          </Panel>
+        )}
 
         {/* KPI Row */}
         <Row cols={3}>
@@ -226,8 +289,8 @@ export default function GoalsIsland() {
           </Column>
           <Column>
             <Panel>
-              <SectionHeader title="This Week" meta={<span>Minutes</span>} />
-              <BarsMiniChart data={weekly} tokenClass="grad-purple-pink" />
+          <SectionHeader title="This Week" meta={<span>Minutes</span>} />
+          <BarsMiniChart data={weeklyData} tokenClass="grad-purple-pink" />
             </Panel>
           </Column>
         </Row>
@@ -239,6 +302,11 @@ export default function GoalsIsland() {
             meta={<span>{goals.length} total</span>}
           />
           <div className="space-y-5">
+            {isReady && goals.length === 0 && (
+              <p className="text-sm text-muted">
+                No goals found. Use the Add Goal button or run the dev seeder to populate data.
+              </p>
+            )}
             {goals.map((g) => (
               <div
                 key={g.id}
@@ -267,6 +335,7 @@ export default function GoalsIsland() {
                     <Switch
                       checked={g.remind}
                       onCheckedChange={(v) => toggleRemind(g.id, v)}
+                      disabled={!isReady}
                     />
                   </div>
                 </div>
@@ -284,19 +353,31 @@ export default function GoalsIsland() {
 
                 {/* Controls */}
                 <div className="mt-4 flex flex-wrap items-center gap-2">
-                  <Button variant="outline" onClick={() => nudge(g.id, +1)}>
+                  <Button
+                    variant="outline"
+                    onClick={() => nudge(g.id, +1)}
+                    disabled={!isReady || g.value >= g.max}
+                  >
                     +1
                   </Button>
-                  <Button variant="outline" onClick={() => nudge(g.id, +5)}>
+                  <Button
+                    variant="outline"
+                    onClick={() => nudge(g.id, +5)}
+                    disabled={!isReady || g.value >= g.max}
+                  >
                     +5
                   </Button>
-                  <Button variant="ghost" onClick={() => nudge(g.id, -1)}>
+                  <Button
+                    variant="ghost"
+                    onClick={() => nudge(g.id, -1)}
+                    disabled={!isReady || g.value <= 0}
+                  >
                     -1
                   </Button>
                   <span className="text-muted text-sm ml-auto">
                     Type: {g.type}
                   </span>
-                  <Button variant="ghost" onClick={() => remove(g.id)}>
+                  <Button variant="ghost" onClick={() => remove(g.id)} disabled={!isReady}>
                     Remove
                   </Button>
                 </div>
@@ -422,7 +503,6 @@ export default function GoalsIsland() {
   );
 }
 
-// tiny icon shim so we don't re-import in the dialog header
 function XIcon() {
   return (
     <svg

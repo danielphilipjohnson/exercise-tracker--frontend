@@ -7,7 +7,7 @@ export function BarsMiniChart({
 }: {
   data: Array<{ label: string; value: number }>;
   className?: string;
-  tokenClass?: string; // your grad-* class
+  tokenClass?: string;
 }) {
   const max = Math.max(1, ...data.map((d) => d.value));
 
@@ -17,7 +17,7 @@ export function BarsMiniChart({
         "flex items-end justify-between gap-3 select-none",
         className,
       )}
-      style={{ height: 256 }} // fixed chart height
+      style={{ height: 256 }}
       role="list"
       aria-label="Weekly activity"
     >
@@ -26,20 +26,19 @@ export function BarsMiniChart({
         return (
           <div
             key={i}
-            className="flex-1 min-w-0 flex flex-col items-center gap-3 h-full" // ← add h-full
+            className="flex-1 min-w-0 flex flex-col items-center gap-3 h-full"
             role="listitem"
             aria-label={`${d.label}: ${d.value}`}
           >
             <div className="w-full flex-1 flex items-end h-full">
               {" "}
-              {/* ← add h-full */}
               <div
                 className={cn(
                   "relative w-full cursor-pointer group transition-[height] duration-300 ease-out rounded-lg",
-                  "bg-gradient-to-t", // ensure gradient direction
-                  tokenClass, // e.g. grad-purple-pink
+                  "bg-gradient-to-t",
+                  tokenClass,
                 )}
-                style={{ height: `${h}%` }} // now % has a base height
+                style={{ height: `${h}%` }}
               >
                 <div className="absolute -top-8 left-1/2 -translate-x-1/2 bg-surface px-2 py-1 rounded text-xs font-semibold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap">
                   {d.value}

@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BrandHeader } from '../components/ui';
+import { AlertIcon } from '../components/ui/AlertIcon';
+import { navItems } from '../data/navItems';
+
+const alertIcon = AlertIcon({});
+const dashboardLink =
+  navItems.find((item) => item.label === "Dashboard") ?? navItems[0];
+---
+
+<BaseLayout title="500: Server Error">
+  <div class="min-h-[calc(100vh-4rem)] flex items-center justify-center p-6">
+    <div class="w-full max-w-md text-center">
+      <BrandHeader
+        title="500"
+        subtitle="Something went wrong on our end"
+        icon={alertIcon}
+        size="lg"
+        align="center"
+        iconGradientClassName="grad-orange-red"
+      />
+      <p class="mt-6 text-muted">
+        An unexpected error occurred. Please try again soon, or head back to your
+        dashboard.
+      </p>
+      <div class="mt-12 flex flex-col gap-4">
+        <a
+          href={dashboardLink?.href ?? "/"}
+          class="inline-flex w-full items-center justify-center rounded-2xl bg-gradient-to-r from-orange-500 to-red-500 px-6 py-3 font-semibold text-white shadow-lg transition hover:brightness-110 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500"
+        >
+          Go to Dashboard
+        </a>
+        <button
+          type="button"
+          class="inline-flex w-full items-center justify-center rounded-2xl border border-border px-6 py-3 font-semibold text-foreground transition hover:bg-muted/20 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-border"
+          onclick="window.location.reload()"
+        >
+          Try Again
+        </button>
+      </div>
+    </div>
+  </div>
+</BaseLayout>

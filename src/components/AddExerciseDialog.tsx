@@ -51,7 +51,6 @@ export function AddExerciseDialog({
       notes: form.notes?.trim() || undefined,
     });
 
-    // reset + close
     setForm({
       name: "",
       duration: "",
