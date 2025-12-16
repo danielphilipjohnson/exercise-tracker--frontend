@@ -15,7 +15,6 @@ import React from "react";
 
 export default function AuthIsland() {
   const [tab, setTab] = useState<"login" | "signup">("login");
-  const [show, setShow] = useState(false);
   const [login, setLogin] = useState({ email: "", password: "" });
   const [signup, setSignup] = useState({
     name: "",

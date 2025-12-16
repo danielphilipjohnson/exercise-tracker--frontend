@@ -26,6 +26,7 @@ const buttonVariants = cva(
         sm: "px-3 py-2 text-sm rounded-lg",
         md: "px-4 py-3",
         lg: "px-5 py-4 text-base rounded-2xl",
+        icon: "w-10 h-10 rounded-full p-0",
       },
       fullWidth: {
         true: "w-full",
